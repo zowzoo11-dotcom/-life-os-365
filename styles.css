@@ -35,3 +35,30 @@
 @media(prefers-reduced-motion:reduce){.raid-hero,.raid-boss,.raid-shadow-pack img,.raid-sigil{animation:none!important}}
 
 .raid-box .raid-actions{display:none}.raid-box.combat-ready .raid-actions{display:grid}
+
+/* Combat polish: pose swaps use the original RPG's idle / slash / hurt frames. */
+.raid-hero{transform-origin:50% 100%;will-change:transform,filter}
+.raid-hero img{transition:filter .08s; image-rendering:pixelated}
+.raid-attacking .raid-hero{animation:raidDashQuick .62s cubic-bezier(.2,.8,.2,1) both!important}
+.raid-heavy .raid-hero{animation:raidDashShadow .82s cubic-bezier(.15,.85,.2,1) both!important}
+.raid-ultimate .raid-hero{animation:raidDashUltimate 1.05s cubic-bezier(.12,.8,.15,1) both!important}
+.raid-attacking .raid-hero:after,.raid-heavy .raid-hero:after,.raid-ultimate .raid-hero:after{content:"";position:absolute;right:-42px;top:20%;width:90px;height:7px;opacity:0;transform:rotate(-24deg);background:linear-gradient(90deg,transparent,#fff,#62eaff,transparent);box-shadow:0 0 12px #4cc9ff,0 0 28px #4cc9ff;pointer-events:none}
+.raid-attacking .raid-hero:after{animation:weaponArc .48s .12s ease-out both}
+.raid-heavy .raid-hero:after{height:13px;background:linear-gradient(90deg,transparent,#fff,#c6a5ff,#865bff,transparent);box-shadow:0 0 18px #a78bfa,0 0 38px #815bff;animation:weaponArc .7s .18s ease-out both}
+.raid-ultimate .raid-hero:after{top:6%;height:24px;width:180px;background:linear-gradient(90deg,transparent,#fff,#ffe7a0,#ff4d6d,transparent);box-shadow:0 0 25px #ffe7a0,0 0 55px #ff4d6d;animation:weaponArc .95s .22s ease-out both}
+.raid-afterimage{position:absolute;z-index:5;left:9%;bottom:57px;width:clamp(90px,18vw,145px);pointer-events:none;opacity:.65;filter:drop-shadow(0 0 13px #4cc9ff);animation:afterimageDash .5s ease-out forwards}
+.raid-afterimage img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.raid-heavy .raid-shadow-pack img{animation:shadowRush .62s ease-in-out both!important;filter:drop-shadow(0 0 14px #b99aff) saturate(1.5)!important}
+.raid-heavy .raid-shadow-pack img:nth-child(2){animation-delay:.08s!important}
+.raid-heavy .raid-shadow-pack img:nth-child(3){animation-delay:.16s!important}
+.raid-ultimate .raid-sigil{border-color:#ffd36a;box-shadow:0 0 0 24px #ffd36a12,0 0 0 52px #ff4d6d12,0 0 70px #ff4d6d55;animation:ultimateGate .9s ease-out both}
+.raid-ultimate .raid-slash{height:30px;filter:brightness(1.5)}
+.raid-ultimate{animation:raidScreenShake .72s .48s!important}
+@keyframes raidDashQuick{0%{transform:translateX(0) scale(1)}28%{transform:translateX(20px) scale(1.03)}58%{transform:translateX(112px) scale(1.12)}76%{transform:translateX(112px) scale(1.12)}100%{transform:translateX(0) scale(1)}}
+@keyframes raidDashShadow{0%{transform:translateX(0)}22%{transform:translateX(38px) skewX(-8deg)}48%{transform:translateX(128px) scale(1.12)}68%{transform:translateX(128px) scale(1.12)}100%{transform:translateX(0)}}
+@keyframes raidDashUltimate{0%{transform:translateX(0) scale(1);filter:brightness(1)}20%{transform:translateX(-12px) scale(.94);filter:brightness(1.5)}48%{transform:translateX(145px) scale(1.2);filter:brightness(2.4)}66%{transform:translateX(145px) scale(1.2);filter:brightness(2)}100%{transform:translateX(0) scale(1);filter:brightness(1)}}
+@keyframes weaponArc{0%{opacity:0;transform:translate(-25px,18px) rotate(-35deg) scaleX(.08)}28%{opacity:1}100%{opacity:0;transform:translate(90px,-35px) rotate(-35deg) scaleX(1.2)}}
+@keyframes afterimageDash{0%{opacity:0;transform:translateX(0) scale(.9)}20%{opacity:.72}100%{opacity:0;transform:translateX(145px) scale(1.05)}}
+@keyframes shadowRush{0%,100%{transform:translate(0,0) scale(1)}45%,70%{transform:translate(105px,-10px) scale(1.08)}}
+@keyframes ultimateGate{0%{transform:translate(-50%,-50%) scale(.7);opacity:.4}50%{transform:translate(-50%,-50%) scale(1.18);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:.75}}
+@media(max-width:600px){.raid-afterimage{left:5%;width:104px;bottom:57px}.raid-attacking .raid-hero{animation-name:raidDashQuick!important}.raid-heavy .raid-hero{animation-name:raidDashShadow!important}.raid-ultimate .raid-hero{animation-name:raidDashUltimate!important}}
