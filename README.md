@@ -30,3 +30,12 @@
 - Service worker cache bumped to v3.
 
 To update an existing GitHub Pages installation, upload/replace the project files while keeping the same repository URL. Open the app once online and refresh; if the old version remains, close the installed app fully and reopen it. The installed app icon is supplied by the web manifest; Chrome may need the app to be reinstalled to refresh an already-cached icon.
+
+
+## Version 3.0 — Legendary Evolution + Fix Pack
+- Install button stays visible. When the browser supports `beforeinstallprompt`, it opens the native install prompt; otherwise it shows the correct Chrome / iOS manual install steps.
+- Fixed the audio engine state variables that prevented the MUSIC button from working. Audio starts only after a user tap, respecting mobile browser autoplay rules.
+- Character evolution tiers now update from saved XP level: Awakened (1), Hunter (5), Elite (10), Sovereign (20), Legend (30). No database migration.
+- Service worker cache bumped to v4 so updated files can replace the previous cached build.
+
+Update by backing up JSON first, then overwrite the files in the same GitHub Pages repository and path. Keep the same site URL to retain access to the existing IndexedDB data.
